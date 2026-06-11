@@ -1,0 +1,48 @@
+# Temporal configuration
+# See https://docs.temporal.io/self-hosted-guide/
+version: "0.1"
+persistence:
+  defaultStore: default
+  visibilityStore: visibility
+  stores:
+    default:
+      driver: postgres12
+      driverName: postgres
+      host: postgres
+      port: 5432
+      database: temporal
+      user: temporal
+      password: temporal
+      maxConns: 20
+      maxIdleConns: 20
+      maxConnLifetime: 0s
+    visibility:
+      driver: postgres12
+      driverName: postgres
+      host: postgres
+      port: 5432
+      database: temporal_visibility
+      user: temporal
+      password: temporal
+      maxConns: 5
+      maxIdleConns: 5
+      maxConnLifetime: 0s
+services:
+  - serviceName: frontend
+    logLevel: info
+  - serviceName: history
+    logLevel: info
+  - serviceName: matching
+    logLevel: info
+  - serviceName: worker
+    logLevel: info
+clusterMetadataManagementService: frontend
+dcRedirectionPolicy:
+  policy: "noop"
+archival:
+  history:
+    state: "disabled"
+  visibility:
+    state: "disabled"
+namespaceDefaults:
+  archivalState: "disabled"
