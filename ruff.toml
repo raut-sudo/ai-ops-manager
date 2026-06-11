@@ -1,0 +1,47 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "build",
+    "dist",
+    ".eggs",
+    "*.egg-info",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "node_modules",
+    ".next",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "UP",     # pyupgrade
+    "C90",    # mccabe complexity
+    "BLE",    # blind except
+    "TRY",    # tryceratops (try/except best practices)
+    "RUF",    # ruff-specific rules
+    "B",      # flake8-bugbear
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "W191",   # indentation contains tabs
+    "E731",   # do not assign lambda
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # Ignore unused imports in __init__.py
+"tests/*" = ["B008"]      # Allow mutable defaults in tests
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+known-third-party = ["fastapi", "sqlalchemy", "langgraph"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10

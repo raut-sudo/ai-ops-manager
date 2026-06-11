@@ -1,0 +1,3 @@
+# Default config, can be overridden via environment variables
+# See https://qdrant.tech/documentation/guides/configuration/
+log_level: info
